@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <!-- sitenin mobil uyumlu olmasını sağlar  -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Belediye Memnuniyet Anketi - Giriş</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Stil Ayarlamaları */
+        body {
+            font-family: 'Inter', sans-serif; /* Kurumsal ve modern bir yazı tipi */
+            background: linear-gradient(135deg, #f4f6f9 0%, #e9ecef 100%);
+            margin: 0;
+            padding: 0;
+            display: flex; /* sayfanın ortasında kutuyu göstermek için flexbox kullanıyoruz */
+            justify-content: center; /* yatayda ortalar */
+            align-items: center; /* dikeyde ortalar */
+            height: 100vh;
+            color: #333333;
+        }
+
+        .container { /* Ana içerik kutusu */
+            text-align: center;
+            background: #ffffff;
+            padding: 50px 40px;
+            border-radius: 16px; /* kutunun köşelerini yuvarlar */
+            box-shadow: 0 10px 25px rgba(0, 40, 100, 0.08); /* kutuya hafif gölge verir */
+            border: 1px solid #e2e8f0; /* kutuya hafif bir kenarlık verir */
+            max-width: 480px;
+            width: 100%;
+        }
+
+        /* İleride logo koyulabilir, şimdilik emoji kullanıyoruz */
+        .logo-area {
+            font-size: 3rem;
+            color: #1e3a8a;
+            margin-bottom: 15px; /* logo ile başlık arasına boşluk bırakır */
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #1e3a8a; /* Lacivert */
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px; /* başlık harfleri arasındaki boşluğu azaltır */
+        }
+
+        .subtitle { /* Alt başlık için stil ayarları */
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        .btn-group { /* Butonları dikey olarak hizalamak için flexbox kullanıyoruz */
+            display: flex;
+            flex-direction: column; /* butonları dikey olarak hizalar */
+            gap: 15px;
+        }
+
+        .btn {
+            text-decoration: none; /* linklerin altını çizmez */
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 8px; /* buton köşelerini yuvarlar */
+            transition: all 0.2s ease-in-out; /* butonlara hover efekti ekler hover: renk değişimi ve gölge efekti */
+            display: flex;
+            justify-content: center; /* buton içindeki metni ortalar */
+            align-items: center; /* buton içindeki metni dikey olarak ortalar */
+            gap: 10px;
+        }
+
+        /* Vatandaş Butonu - Güven Veren Resmi Mavi */
+        .btn-vatandas { /* butonun temel stilini belirler */
+            background-color: #2563eb;
+            color: white;
+            border: 1px solid #2563eb;
+        }
+
+        .btn-vatandas:hover { /* butonun hover durumunda stilini belirler */
+            background-color: #1d4ed8;
+            border-color: #1d4ed8;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); /* hover durumunda butona hafif gölge efekti ekler */
+        }
+
+        /* Personel Butonu - Ağırbaşlı Koyu Gri/Lacivert */
+        .btn-personel {
+            background-color: #ffffff;
+            color: #1e3a8a;
+            border: 2px solid #1e3a8a;
+        }
+
+        .btn-personel:hover {
+            background-color: #f1f5f9;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.1); /* hover durumunda butona hafif gölge efekti ekler */
+        }
+
+        .footer {
+            margin-top: 45px; /* footer ile butonlar arasına boşluk bırakır footer: sitenin alt kısmında yer alan bilgi alanıdır */
+            font-size: 0.8rem;
+            color: #94a3b8;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+            font-weight: 400; /* footer yazısının kalınlığını ayarlar */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- container: sayfanın ortasında yer alan kutu --> 
+    <div class="container"> 
+        <!-- logo area : logonun yer aldığı alan -->
+        <div class="logo-area">🏛️</div>
+        
+        <h1>Belediye Hizmetleri</h1>
+        <h1>Memnuniyet Anketi</h1>
+        <p class="subtitle">Daha iyi bir hizmet sunabilmek adına hazırladığımız değerlendirme raporuna lütfen size uygun seçeneği seçerek katılım sağlayınız.</p>
+        
+        <!-- btn group: butonların yer aldığı alan -->
+        <div class="btn-group">
+            <a href="/vatandasin-anketi" class="btn btn-vatandas">👥 Vatandaş Girişi</a>
+            <a href="/personel-anketi" class="btn btn-personel">💼 Belediye Personel Girişi</a>
+        </div>
+        
+        <!-- footer : sitenin alt kısmında yer alan bilgi alanıdır -->
+        <div class="footer">
+            T.C. Kozan Belediyesi • Bilgi İşlem Müdürlüğü Staj Projesi • İrem Tuana Dalkılıç © 2026
+        </div>
+    </div>
+
+</body>
+</html>

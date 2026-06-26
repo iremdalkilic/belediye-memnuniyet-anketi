@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Flask'tan gelen anket başlığını dinamik olarak yazdırıyoruz -->
+    <!-- anket_turu iki farklı arayüzü yönetmek için kullanılır, örneğin "Vatandaş Anketi" veya "Personel Anketi" -->
+    <title>{{ anket_turu }} - Belediye Memnuniyet Anketi</title> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif; /* Kurumsal ve modern bir yazı tipi */
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 40px 20px;
+            color: #333333;
+        }
+
+        .anket-container { /* Ana içerik kutusu */
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 40, 100, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .header-area { /* Anket başlığı ve açıklama alanı */
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            font-size: 1.6rem;
+            margin: 0 0 10px 0;
+        }
+
+        .info-text { /* Anket açıklama metni */
+            color: #64748b;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Soru Kartları Tasarımı */
+        .soru-karti {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .soru-metni {
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        /* 1-5 Arası Puanlama Seçenekleri */
+        .secenekler-grubu {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .secenek-etiketi {
+            flex: 1;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            color: #475569;
+        }
+
+        /* Radyo butonunu gizliyoruz ki sadece bizim şık kutumuz görünsün */
+        .secenek-etiketi input { /* Radyo butonunu gizler */
+            display: none;
+        }
+
+        /* Fareyle üzerine gelince hafif gri tonlama */
+        .secenek-etiketi:hover { /* hover durumunda kutunun rengini değiştirir */
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        /* Kullanıcı bir puanı seçtiğinde butonun alacağı kurumsal mavi renk */
+        .secenek-etiketi.secildi {
+            background-color: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        /* Gönder Butonu */
+        .submit-btn {
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s; /* hover durumunda butonun rengini değiştirir */
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover { /* submit butonunun hover durumunda stilini belirler */
+            background-color: #1d4ed8;
+        }
+
+        .footer { /* footer: sitenin alt kısmında yer alan bilgi alanıdır */
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- anket-container: anketin tüm içeriğini kapsayan kutu  -->
+    <div class="anket-container">
+        <div class="header-area"> 
+            <!-- Python'dan gelen anket türünü (Vatandaş/Personel) dinamik basıyoruz -->
+            <h1>{{ anket_turu }}</h1>
+            <p class="info-text">Lütfen aşağıdaki soruları 1 (Hiç Memnun Değilim) ile 5 (Çok Memnunum) arasında puanlayınız.</p>
+        </div>
+
+        <!-- Oyları göndereceğimiz Flask route köprüsü -->
+        <!-- form action : kullanıcı gönder butonuna bastigi anda verileri nereye göndereceğimizi belirler -->
+        <form action="/oy-ver" method="POST">
+            
+            <!-- ====================== DEMOGRAFİK BİLGİLERİ GİZLİ TAŞIYORUZ ====================== -->
+            <input type="hidden" name="cinsiyet" value="{{ cinsiyet | default('') }}">
+            <input type="hidden" name="yas_grubu" value="{{ yas_grubu | default('') }}">
+            <input type="hidden" name="mahalle" value="{{ mahalle | default('') }}">
+            <input type="hidden" name="anket_turu" value="{{ anket_turu | default('') }}">
+            <!-- ============================================================================== -->
+
+            <!-- Python veri tabanından gelen soruları döngüyle tek tek ekrana basıyor -->
+            <!-- for soru in sorular : sorular listesi içindeki her bir soru için döngü başlatır -->
+            <!-- div class="soru-karti" : her bir soru için bir kart oluşturur -->
+            <!-- div class="soru-metni" : sorunun metnini gösterir -->
+            <!-- div class="secenekler-grubu" : 1-5 arası puanlama seçeneklerini gösterir -->
+            <!--for i in range(1, 6) : 1'den 5'e kadar olan sayıları döngüye alır ve her biri için bir radyo butonu oluşturur -->
+            <!-- label class="secenek-etiketi" : her bir puan seçeneği için bir etiket oluşturur -->
+            <!--label içindeki  i  : kullanıcıya gösterilecek puan değerini basar -->
+            {% for soru in sorular %}
+            <div class="soru-karti">
+                <div class="soru-metni">{{ loop.index }}. {{ soru.soru_metni }}</div>
+                
+                <div class="secenekler-grubu">
+                    {% for i in range(1, 6) %}
+                    <label class="secenek-etiketi">
+                        <input type="radio" name="{{ soru.id }}" value="{{ i }}" required onclick="kutuSec(this)">
+                        {{ i }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- button type="submit" : formu göndermek için bir buton oluşturur, class="submit-btn" ile stilini belirler -->
+            <button type="submit" class="submit-btn">Anketi Tamamla ve Gönder</button>
+        </form>
+
+        <div class="footer">
+            T.C. Kozan Belediyesi • Bilgi İşlem Müdürlüğü Staj Projesi • İrem Tuana Dalkılıç © 2026
+        </div>
+    </div>
+
+    <!-- Tıklanan puan kutusunun rengini mavi yapan küçük, pratik script -->
+    <script>
+        function kutuSec(radyo) {
+            // Önce o soru grubundaki tüm kutuların mavi rengini temizle
+            const grup = radyo.closest('.secenekler-grubu');
+            grup.querySelectorAll('.secenek-etiketi').forEach(label => {
+                label.classList.remove('secildi');
+            });
+            // Sadece tıklanan kutuya mavi renk sınıfını ekle
+            radyo.parentElement.classList.add('secildi');
+        }
+    </script>
+
+</body>
+</html>
